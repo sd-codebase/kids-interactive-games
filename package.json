@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "deploy:copy": "sh scripts/deploy-copy.sh",
-    "make-word-audio": "~/.cache/kids-game-tts/venv/bin/python scripts/tts/make_words.py"
+    "make-word-audio": "~/.cache/kids-game-tts/venv/bin/python scripts/tts/make_words.py",
+    "make-story-audio": "~/.cache/kids-game-tts/venv/bin/python scripts/tts/make_story.py"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

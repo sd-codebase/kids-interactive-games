@@ -27,6 +27,48 @@ export function clipFor(word: string): string | null {
 
 let player: HTMLAudioElement | null = null;
 
+// ---------- Talking speed. The child picks it on the story page. Kept on this device. ----------
+
+/** 1 = the clips as made. 0.85 and 0.7 are slower. The pitch stays the same. */
+export const SPEEDS = [1, 0.85, 0.7] as const;
+const SPEED_KEY = "kg_story_speed";
+let speed: number = (() => {
+  try {
+    const n = Number(localStorage.getItem(SPEED_KEY));
+    return (SPEEDS as readonly number[]).includes(n) ? n : 1;
+  } catch {
+    return 1;
+  }
+})();
+const speedListeners = new Set<(n: number) => void>();
+
+export const getSpeed = (): number => speed;
+
+export function setSpeed(n: number): void {
+  speed = n;
+  try {
+    localStorage.setItem(SPEED_KEY, String(n));
+  } catch {
+    /* storage blocked */
+  }
+  if (player) player.playbackRate = n;
+  speedListeners.forEach((f) => f(n));
+}
+
+/** Call f when the speed changes. Returns a function that stops it. */
+export function onSpeed(f: (n: number) => void): () => void {
+  speedListeners.add(f);
+  return () => speedListeners.delete(f);
+}
+
+/** Plays a clip at the chosen speed, with the pitch kept the same. */
+export function clipAudio(src: string): HTMLAudioElement {
+  const a = new Audio(src);
+  a.preservesPitch = true;
+  a.playbackRate = speed;
+  return a;
+}
+
 let voice: SpeechSynthesisVoice | null = null;
 
 function synth(): SpeechSynthesis | null {
@@ -100,7 +142,7 @@ export function speakWord(word: string, rate = WORD_RATE): boolean {
   stopSpeaking();
   const clip = clipFor(text);
   if (clip && typeof Audio !== "undefined") {
-    player = new Audio(clip);
+    player = clipAudio(clip);
     // If the clip cannot play (not saved yet and no internet), the device voice says it.
     player.play().catch(() => deviceSay(text, rate));
     return true;
@@ -115,7 +157,7 @@ function deviceSay(text: string, rate: number): boolean {
   if (!voice) pickVoice();
   s.cancel();
   const u = new SpeechSynthesisUtterance(text.toLowerCase());
-  u.rate = rate;
+  u.rate = rate * speed;
   // Best voice found: use it. None at all: ask for Indian English (en-IN) and let the device choose.
   u.lang = voice ? voice.lang : "en-IN";
   if (voice) u.voice = voice;

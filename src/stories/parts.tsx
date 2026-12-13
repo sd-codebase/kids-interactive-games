@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { sentenceOfWords } from "./narrate";
 import type { Scene } from "./data";
 import { Pic } from "../art/Pic";
 import { STORY_ART } from "./art";
@@ -65,6 +66,7 @@ export function TapText({
   said,
   onSay,
   as: Tag = "p",
+  reading = null,
 }: {
   text: string;
   part: number;
@@ -72,20 +74,25 @@ export function TapText({
   onSay: (key: string) => void;
   /** "h1" for the story title. Its words can be tapped too. */
   as?: "p" | "h1";
+  /** "Read to me" is reading this sentence of the text now (counted from 0). Its words glow. */
+  reading?: number | null;
 }) {
   let w = 0;
+  const sentenceOf = reading == null ? null : sentenceOfWords(text);
   return (
     <Tag className={Tag === "p" ? "st-text" : "st-title"}>
       {text.split(/(\s+)/).map((bit, i) => {
         if (!bit.trim()) return bit;
-        const key = `${part}:${w++}`;
+        const n = w++;
+        const key = `${part}:${n}`;
         const lit = said?.key === key;
+        const read = sentenceOf !== null && sentenceOf[n] === reading;
         return (
           <span
             key={lit ? `${i}-${said.n}` : i}
             role="button"
             tabIndex={0}
-            className={`st-word${lit ? " lit" : ""}`}
+            className={`st-word${lit ? " lit" : ""}${read ? " reading" : ""}`}
             onClick={() => {
               onSay(key);
               hear(bit);

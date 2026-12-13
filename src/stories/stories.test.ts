@@ -5,6 +5,8 @@ import { hasPic } from "../art/Pic";
 import { STORIES } from "./data";
 import { cleanWord, clipFor } from "../shared/speak";
 import CLIP_LIST from "./word-audio.json";
+import NARRATION from "./narration.json";
+import { hasNarration, sentenceOfWords, sentencesOf } from "./narrate";
 
 describe("story library", () => {
   it("every picture exists", () => {
@@ -58,5 +60,24 @@ describe("story library", () => {
 
   it("every story has a drawn book cover", () => {
     for (const s of STORIES) expect(STORY_COVERS[s.id], s.id).toBeDefined();
+  });
+
+  it("splits a story into sentences like the clip script does", () => {
+    expect(sentencesOf('Oh no! She fell. "Help!" she cried. The end.')).toEqual(["Oh no!", "She fell.", '"Help!" she cried.', "The end."]);
+    expect(sentenceOfWords('"I want it," he said. Woof!')).toEqual([0, 0, 0, 0, 0, 1]);
+  });
+
+  it('every "Read to me" story has all its sentence clips', () => {
+    const counts = NARRATION as Record<string, number[]>;
+    // Every "Read to me" clip on disk. Vite finds them. Nothing is loaded.
+    const files = new Set(Object.keys(import.meta.glob("../../public/audio/stories/**/*.mp3")).map((f) => f.replace("../../public/", "")));
+    for (const [id, parts] of Object.entries(counts)) {
+      const story = STORIES.find((s) => s.id === id);
+      expect(story, id).toBeDefined();
+      expect(hasNarration(story!), `${id}: the text changed. Run npm run make-story-audio -- ${id}`).toBe(true);
+      parts.forEach((n, p) => {
+        for (let i = 1; i <= n; i++) expect(files.has(`audio/stories/${id}/${p + 1}-${i}.mp3`), `${id} ${p + 1}-${i}`).toBe(true);
+      });
+    }
   });
 });

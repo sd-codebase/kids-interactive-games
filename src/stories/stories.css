@@ -176,3 +176,37 @@
 @keyframes a-drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .st-actor, .st-book-pic, .st-art .anim { animation: none; } }
+
+/* ---------- "Read to me" ---------- */
+.st-word.reading { background: color-mix(in srgb, var(--book) 22%, #fff); box-shadow: 0 2px 0 color-mix(in srgb, var(--book) 45%, #fff); transition: background 0.25s, box-shadow 0.25s; }
+.st-dock {
+  position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 10px;
+}
+.st-readme {
+  display: flex; align-items: center; gap: 10px; padding: 12px 20px 12px 12px; border: 0; border-radius: 999px;
+  font: inherit; font-weight: 800; font-size: calc(18px * var(--fit-text, 1)); color: #fff; cursor: pointer;
+  background: var(--book); box-shadow: 0 5px 0 color-mix(in srgb, var(--book) 60%, #000), 0 10px 24px rgba(0, 0, 0, 0.18);
+  -webkit-tap-highlight-color: transparent; transition: transform 0.15s;
+}
+.st-readme:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--book) 60%, #000); }
+.st-readme:focus-visible { outline: 4px solid #ffe36e; outline-offset: 3px; }
+.st-readme-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--book); font-size: 18px; }
+.st-readme.on .st-readme-icon { animation: st-readme-pulse 1.4s ease-in-out infinite; }
+@keyframes st-readme-pulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .st-readme.on .st-readme-icon { animation: none; } }
+/* Room at the bottom so the buttons never cover the last words. */
+.st-reader .st-paper { padding-bottom: 90px; }
+
+/* ---------- Talking speed ---------- */
+.st-speed {
+  display: flex; align-items: center; gap: 6px; padding: 8px 14px 8px 8px; border: 3px solid var(--book); border-radius: 999px;
+  font: inherit; font-weight: 800; font-size: calc(16px * var(--fit-text, 1)); color: #3b2f2f; background: #fff; cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--book) 45%, #fff), 0 8px 18px rgba(0, 0, 0, 0.12); -webkit-tap-highlight-color: transparent;
+}
+.st-speed:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--book) 45%, #fff); }
+.st-speed:focus-visible { outline: 4px solid #ffe36e; outline-offset: 3px; }
+.st-speed-icon { font-size: 24px; line-height: 1; }
+.st-speed-text { display: grid; line-height: 1.05; text-align: left; min-width: 4.2ch; }
+.st-speed-text small { font-size: 0.68em; font-weight: 700; opacity: 0.7; }
+.st-speed.slow { background: color-mix(in srgb, var(--book) 12%, #fff); }

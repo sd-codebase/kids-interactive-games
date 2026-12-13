@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestVoice, isIndian } from "./speak";
+import { bestVoice, getSpeed, isIndian, onSpeed, setSpeed, SPEEDS } from "./speak";
 
 const v = (name: string, lang: string, localService = true) => ({ name, lang, localService });
 
@@ -25,5 +25,21 @@ describe("story voice", () => {
   });
   it("never picks a non-English, non-Indian voice", () => {
     expect(bestVoice([v("Thomas", "fr-FR"), v("Anna", "de-DE")])).toBeNull();
+  });
+});
+
+describe("talking speed", () => {
+  it("has the 3 speeds the user asked for", () => {
+    expect([...SPEEDS]).toEqual([1, 0.85, 0.7]);
+  });
+
+  it("changes the speed and tells listeners", () => {
+    const heard: number[] = [];
+    const off = onSpeed((n) => heard.push(n));
+    setSpeed(0.7);
+    expect(getSpeed()).toBe(0.7);
+    off();
+    setSpeed(1);
+    expect(heard).toEqual([0.7]);
   });
 });

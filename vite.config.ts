@@ -23,8 +23,8 @@ export default defineConfig({
         icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }],
       },
       workbox: {
-        // The app files, plus the story word clips (about 2 MB), so stories can talk offline.
-        globPatterns: ["**/*.{js,wasm,css,html}", "audio/words/*.mp3"],
+        // The app files, plus the story word clips and "Read to me" clips, so stories can talk offline.
+        globPatterns: ["**/*.{js,wasm,css,html}", "audio/words/*.mp3", "audio/stories/**/*.mp3"],
         navigateFallback: "/index.html",
         // Keep the Baloo 2 font on the device, so the app looks the same offline.
         runtimeCaching: [

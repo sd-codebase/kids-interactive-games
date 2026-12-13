@@ -20,6 +20,7 @@ rsync -a \
   --exclude .env \
   --exclude '*.local' \
   --exclude .DS_Store \
+  --exclude .git \
   "$SRC/" "$DEST/"
 if [ -e "$DEST/activity-book" ] || [ -e "$DEST/.env" ]; then
   echo "Stop: the copy still has activity-book or .env" >&2

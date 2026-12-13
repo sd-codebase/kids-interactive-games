@@ -6,10 +6,12 @@ import { saveShowPics, savedShowPics, saveSize, savedSize, SceneView, SIZES, Tap
 import { Pic } from "../art/Pic";
 import { SoundToggle } from "../app/SoundToggle";
 import { UiIcon } from "../art/soft3d/UiIcon";
-import { stopSpeaking } from "../shared/speak";
+import { getSpeed, setSpeed, SPEEDS, stopSpeaking } from "../shared/speak";
 import { sounds } from "../shared/sounds";
 import { saveStoryRead } from "../shared/offline-store";
 import { useChild } from "../shared/ChildContext";
+import { notify } from "../shared/notify";
+import { useNarrator } from "./narrate";
 import "./stories.css";
 
 /** How far down the page you have read, from 0 to 1. */
@@ -78,6 +80,24 @@ export function Reader() {
     saveShowPics(!pics);
   };
   const scrolled = useScrolled();
+  const narrator = useNarrator(story);
+  const [speed, setSpeedState] = useState(getSpeed);
+  const nextSpeed = () => {
+    const n = SPEEDS[(SPEEDS.indexOf(speed as (typeof SPEEDS)[number]) + 1) % SPEEDS.length];
+    setSpeed(n);
+    setSpeedState(n);
+  };
+  const speedLabel = speed === 1 ? "Normal" : `${speed}×`;
+  const { spot, playing } = narrator;
+
+  // Keep the sentence being read on screen.
+  useEffect(() => {
+    if (!spot) return;
+    const el = document.querySelector(".st-word.reading");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > window.innerHeight - 110) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [spot]);
 
   // A new story starts at the top. Stop talking when you leave.
   useEffect(() => {
@@ -93,7 +113,15 @@ export function Reader() {
     setSize(n);
     saveSize(n);
   };
-  const say = (key: string) => setSaid((s) => ({ key, n: (s?.n ?? 0) + 1 }));
+  const say = (key: string) => {
+    // A tapped word wins. "Read to me" pauses, and goes on from the same sentence later.
+    if (playing) narrator.pause();
+    setSaid((s) => ({ key, n: (s?.n ?? 0) + 1 }));
+  };
+  const readToMe = () => {
+    if (playing) return narrator.pause();
+    if (!narrator.start()) notify("Turn the sound on 🔊 to hear the story.");
+  };
 
   return (
     <div className="st-reader" style={{ "--book": story.color, "--read-size": size } as CSSProperties}>
@@ -143,12 +171,44 @@ export function Reader() {
             transition={{ duration: 0.5 }}
           >
             {pics && i > 0 && <SceneView scene={p.scene} art={p.art} />}
-            <TapText text={p.text} part={i} said={said} onSay={say} />
+            <TapText text={p.text} part={i} said={said} onSay={say} reading={spot?.part === i ? spot.sentence : null} />
           </motion.section>
         ))}
 
         <TheEnd id={story.id} />
       </article>
+
+      <div className="st-dock">
+        <button
+          type="button"
+          className={`st-speed ${speed < 1 ? "slow" : ""}`}
+          onClick={nextSpeed}
+          aria-label={`Talking speed ${speedLabel}. Tap to change.`}
+          title="Talking speed"
+        >
+          <span className="st-speed-icon" aria-hidden="true">
+            {speed === 1 ? "🐇" : "🐢"}
+          </span>
+          <span className="st-speed-text">
+            <small>Speed</small>
+            {speedLabel}
+          </span>
+        </button>
+        {narrator.available && (
+          <button
+            type="button"
+            className={`st-readme ${playing ? "on" : ""}`}
+            onClick={readToMe}
+            aria-pressed={playing}
+            aria-label={playing ? "Pause the story" : spot ? "Go on reading the story" : "Read the story to me"}
+          >
+            <span className="st-readme-icon" aria-hidden="true">
+              {playing ? "⏸" : "▶"}
+            </span>
+            <span>{playing ? "Pause" : spot ? "Go on" : "Read to me"}</span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -68,7 +68,12 @@ def story_parts(story_id: str) -> list[str]:
     m = re.search(r'id: "' + re.escape(story_id) + r'",(.*?)\n  \},\n', src, re.S)
     if not m:
         sys.exit(f"No story with id {story_id} in {mw.STORIES}")
-    return [t.replace('\\"', '"') for t in re.findall(r'text: "((?:[^"\\]|\\.)*)"', m.group(1))]
+    texts = re.findall(r'text: "((?:[^"\\]|\\.)*)"', m.group(1))
+    # The moral comes last. Mary reads it after the last part.
+    moral = re.search(r'moral: "((?:[^"\\]|\\.)*)"', m.group(1))
+    if moral:
+        texts.append(moral.group(1))
+    return [t.replace('\\"', '"') for t in texts]
 
 
 def ok_length(text: str, secs: float) -> bool:

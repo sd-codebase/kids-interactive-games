@@ -1,5 +1,5 @@
 /**
- * The Story Library. Old fables and fairy tales, told again in our own plain words.
+ * The Story Library. Old fables and new science stories, told in our own plain words.
  * Short sentences. Small words. A moving picture sits above each part of the story.
  *
  * Pictures are ids from src/data/pics.ts (emojis first).
@@ -33,6 +33,14 @@ export type Story = {
   /** "short" stories sit on the first shelf. "long" ones on the second. */
   shelf: "short" | "long";
   parts: Part[];
+  /**
+   * What the story teaches, in 1 or 2 short sentences. It shows after the last part.
+   * Rules for every story (stories.test.ts checks the first two):
+   *   - no God or religion
+   *   - no superstition, magic or luck
+   *   - favour stories where a child asks why, tests an idea, and finds out
+   */
+  moral: string;
 };
 
 const a = (pic: string, move: Move, x: number, y: number, size?: number): Actor => ({ pic, move, x, y, size });
@@ -45,6 +53,7 @@ export const STORIES: Story[] = [
     pic: "bird",
     color: "#38bdf8",
     shelf: "short",
+    moral: "If you keep trying, you can find a way.",
     parts: [
       {
         scene: { place: "sky", actors: [a("sun", "spin", 80, 24, 0.8), a("bird", "fly", 40, 45)] },
@@ -63,7 +72,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "grass", actors: [a("water", "grow", 55, 40, 0.7), a("bird", "bounce", 35, 55), a("happy", "float", 78, 28, 0.5)] },
-        text: "Slowly, the water came up and up. Now the crow could drink. He drank and drank. Then he flew away, happy. If you keep trying, you can find a way.",
+        text: "Slowly, the water came up and up. Now the crow could drink. He drank and drank. Then he flew away, happy.",
         art: "crow-4",
       },
     ],
@@ -74,6 +83,7 @@ export const STORIES: Story[] = [
     pic: "lion",
     color: "#f59e0b",
     shelf: "short",
+    moral: "A small friend can be a big help.",
     parts: [
       {
         scene: { place: "woods", actors: [a("lion", "still", 45, 58, 1.3), a("sleep", "float", 64, 30, 0.5), a("mouse", "walk", 78, 70, 0.5)] },
@@ -92,7 +102,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "woods", actors: [a("lion", "bounce", 38, 58, 1.2), a("mouse", "bounce", 68, 66, 0.6), a("heart", "grow", 54, 26, 0.5)] },
-        text: "The mouse heard him. She ran to the net. She chewed the rope with her sharp teeth. Snip, snip! The lion was free. A small friend can be a big help.",
+        text: "The mouse heard him. She ran to the net. She chewed the rope with her sharp teeth. Snip, snip! The lion was free.",
         art: "lion-4",
       },
     ],
@@ -103,6 +113,7 @@ export const STORIES: Story[] = [
     pic: "dove",
     color: "#a78bfa",
     shelf: "short",
+    moral: "Be kind, and kindness comes back to you.",
     parts: [
       {
         scene: { place: "sea", actors: [a("ant", "shake", 50, 50, 0.7)] },
@@ -121,7 +132,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "woods", actors: [a("ant", "bounce", 35, 70, 0.5), a("surprised", "shake", 35, 40, 0.7), a("dove", "fly", 72, 30, 0.8)] },
-        text: "The ant saw him. She bit his foot. Ouch! The man jumped. The dove heard him and flew away. Be kind, and kindness comes back to you.",
+        text: "The ant saw him. She bit his foot. Ouch! The man jumped. The dove heard him and flew away.",
         art: "ant-4",
       },
     ],
@@ -132,6 +143,7 @@ export const STORIES: Story[] = [
     pic: "hen",
     color: "#ef4444",
     shelf: "short",
+    moral: "If you want to share the reward, share the work too.",
     parts: [
       {
         scene: { place: "farm", actors: [a("hen", "bounce", 30, 60), a("wheat", "sway", 60, 58, 0.8)] },
@@ -163,6 +175,7 @@ export const STORIES: Story[] = [
     pic: "turtle",
     color: "#22c55e",
     shelf: "long",
+    moral: "Slow and steady wins the race.",
     parts: [
       {
         scene: { place: "grass", actors: [a("rabbit", "bounce", 35, 58), a("turtle", "walk", 68, 66, 0.8)] },
@@ -191,7 +204,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "grass", actors: [a("flag", "sway", 70, 46, 0.8), a("turtle", "bounce", 50, 62), a("prize", "grow", 25, 34, 0.6)] },
-        text: "Hare woke up. He ran as fast as he could. But it was too late! Tortoise was over the line. He had won. Slow and steady wins the race.",
+        text: "Hare woke up. He ran as fast as he could. But it was too late! Tortoise was over the line. He had won.",
         art: "race-6",
       },
     ],
@@ -202,6 +215,7 @@ export const STORIES: Story[] = [
     pic: "pig",
     color: "#f472b6",
     shelf: "long",
+    moral: "Hard work today keeps you safe tomorrow.",
     parts: [
       {
         scene: { place: "farm", actors: [a("pig", "bounce", 28, 62, 0.8), a("pig", "bounce", 50, 62, 0.8), a("pig", "bounce", 72, 62, 0.8)] },
@@ -241,6 +255,7 @@ export const STORIES: Story[] = [
     pic: "bear",
     color: "#eab308",
     shelf: "long",
+    moral: "Do not go into a home or take things without asking.",
     parts: [
       {
         scene: { place: "woods", actors: [a("girl", "walk", 35, 62), a("house", "still", 72, 54)] },
@@ -280,6 +295,7 @@ export const STORIES: Story[] = [
     pic: "swan",
     color: "#60a5fa",
     shelf: "long",
+    moral: "Do not judge anyone by how they look.",
     parts: [
       {
         scene: { place: "farm", actors: [a("egg", "shake", 35, 62, 0.7), a("egg", "shake", 50, 62, 0.7), a("egg", "shake", 65, 62, 0.9), a("duck", "sway", 18, 58, 0.8)] },
@@ -319,6 +335,7 @@ export const STORIES: Story[] = [
     pic: "fox",
     color: "#a855f7",
     shelf: "short",
+    moral: "Do not say mean things just because you cannot have them.",
     parts: [
       {
         scene: { place: "woods", actors: [a("sun", "spin", 82, 22, 0.7), a("fox", "walk", 40, 58)] },
@@ -337,7 +354,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "woods", actors: [a("grapes", "sway", 70, 22, 0.7), a("fox", "walk", 30, 60)] },
-        text: "At last, the fox gave up. He walked away with his nose up high. \"Those grapes are sour anyway,\" he said. Do not say mean things just because you cannot have them.",
+        text: "At last, the fox gave up. He walked away with his nose up high. \"Those grapes are sour anyway,\" he said.",
         art: "grapes-4",
       },
     ],
@@ -348,6 +365,7 @@ export const STORIES: Story[] = [
     pic: "mouse",
     color: "#14b8a6",
     shelf: "long",
+    moral: "A simple, safe life can be better than a rich, scary one.",
     parts: [
       {
         scene: { place: "farm", actors: [a("corn", "sway", 65, 50), a("mouse", "bounce", 35, 62, 0.8)] },
@@ -387,6 +405,7 @@ export const STORIES: Story[] = [
     pic: "dog",
     color: "#f97316",
     shelf: "short",
+    moral: "Do not be greedy.",
     parts: [
       {
         scene: { place: "grass", actors: [a("bone", "sway", 62, 50, 0.7), a("dog", "bounce", 35, 58)] },
@@ -405,7 +424,7 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "sea", actors: [a("bone", "fall", 55, 55, 0.6), a("dog", "sway", 35, 40), a("sad", "float", 75, 25, 0.5)] },
-        text: "Splash! His own bone fell into the water. It sank down, down, down. The other dog was just his own picture in the water. Now he had no bone at all. Do not be greedy.",
+        text: "Splash! His own bone fell into the water. It sank down, down, down. The other dog was just his own picture in the water. Now he had no bone at all.",
         art: "bone-4",
       },
     ],
@@ -416,6 +435,7 @@ export const STORIES: Story[] = [
     pic: "monkey",
     color: "#84cc16",
     shelf: "long",
+    moral: "Good friends do not trick friends.",
     parts: [
       {
         scene: { place: "woods", actors: [a("tree", "sway", 60, 45, 1.3), a("monkey", "bounce", 45, 30, 0.8), a("mango", "float", 70, 28, 0.5)] },
@@ -444,8 +464,38 @@ export const STORIES: Story[] = [
       },
       {
         scene: { place: "woods", actors: [a("tree", "sway", 60, 45, 1.3), a("monkey", "bounce", 58, 28, 0.8), a("crocodile", "walk", 25, 70, 0.8)] },
-        text: "So the crocodile swam back to the tree. The monkey jumped off and climbed up high. \"A heart does not live in a tree, silly!\" he laughed. Good friends do not trick friends. The clever monkey was safe.",
+        text: "So the crocodile swam back to the tree. The monkey jumped off and climbed up high. \"A heart does not live in a tree, silly!\" he laughed. The clever monkey was safe.",
         art: "croc-6",
+      },
+    ],
+  },
+  {
+    id: "riya-rainbow",
+    title: "Riya Makes a Rainbow",
+    pic: "rainbow",
+    color: "#0ea5e9",
+    shelf: "short",
+    moral: "When you wonder why, ask a question. Then test it and find out.",
+    parts: [
+      {
+        scene: { place: "sky", actors: [a("rainbow", "grow", 50, 30, 1.4), a("girl", "bounce", 30, 70), a("rain", "fall", 75, 40, 0.6)] },
+        text: "After the rain, the sun came out. Riya looked up at the sky. She saw a big rainbow! Violet, indigo, blue, green, yellow, orange and red. \"Where do rainbows come from?\" she asked.",
+        art: "rainbow-1",
+      },
+      {
+        scene: { place: "home", actors: [a("man", "walk", 35, 55), a("water", "float", 60, 60, 0.7), a("sun", "spin", 80, 22, 0.8)] },
+        text: "\"Let us find out,\" said Papa. \"First we ask a question. Then we do a test.\" Papa filled a clear glass with water. He put it on the sunny window.",
+        art: "rainbow-2",
+      },
+      {
+        scene: { place: "home", actors: [a("rainbow", "grow", 55, 75, 0.7), a("girl", "bounce", 30, 55), a("sun", "spin", 80, 20, 0.7)] },
+        text: "Riya looked down at the floor. A tiny rainbow was there! \"We made a rainbow!\" she said. \"Sunlight has many colours in it,\" said Papa. \"The water bends the light. Then the colours spread out.\"",
+        art: "rainbow-3",
+      },
+      {
+        scene: { place: "sky", actors: [a("rainbow", "grow", 50, 30, 1.4), a("rain", "fall", 30, 35, 0.6), a("girl", "bounce", 40, 72), a("man", "sway", 62, 70)] },
+        text: "Riya thought hard. \"So each raindrop is like a tiny glass of water!\" \"Yes!\" said Papa. \"Lots of raindrops bend the sunlight. That makes a big rainbow.\" Riya smiled. Now she knew how a rainbow is made.",
+        art: "rainbow-4",
       },
     ],
   },

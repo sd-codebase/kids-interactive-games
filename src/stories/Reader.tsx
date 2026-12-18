@@ -175,6 +175,17 @@ export function Reader() {
           </motion.section>
         ))}
 
+        <section className="st-moral" aria-label="Moral of the story">
+          <p className="st-moral-head">💡 Moral of the story</p>
+          <TapText
+            text={story.moral}
+            part={story.parts.length}
+            said={said}
+            onSay={say}
+            reading={spot?.part === story.parts.length ? spot.sentence : null}
+          />
+        </section>
+
         <TheEnd id={story.id} />
       </article>
 

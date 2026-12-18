@@ -82,10 +82,10 @@ def clean_word(w: str) -> str:
 
 
 def story_words() -> list[str]:
-    """Every different word in src/stories/data.ts (titles and story text), in the order they first show up."""
+    """Every different word in src/stories/data.ts (titles, story text and morals), in the order they first show up."""
     src = STORIES.read_text()
     seen: dict[str, None] = {}
-    for m in re.finditer(r'(?:text|title): "((?:[^"\\]|\\.)*)"', src):
+    for m in re.finditer(r'(?:text|title|moral): "((?:[^"\\]|\\.)*)"', src):
         for w in m.group(1).replace('\\"', '"').split():
             c = clean_word(w)
             if c:

@@ -43,10 +43,18 @@ export function sentencesOf(text: string): string[] {
 
 const COUNTS = NARRATION as Record<string, number[]>;
 
-/** True if this story has "Read to me" clips that match its text. */
+/** What Mary reads, in order: each part, then the moral if it has clips. Index = the clip folder's part number - 1. */
+export function narratedTexts(story: Story): string[] {
+  const c = COUNTS[story.id] ?? [];
+  const texts = story.parts.map((p) => p.text);
+  return c.length > story.parts.length ? [...texts, story.moral] : texts;
+}
+
+/** True if this story has "Read to me" clips that match its text. The moral's clips are optional. */
 export function hasNarration(story: Story): boolean {
   const c = COUNTS[story.id];
-  return !!c && c.length === story.parts.length && story.parts.every((p, i) => sentencesOf(p.text).length === c[i]);
+  if (!c || (c.length !== story.parts.length && c.length !== story.parts.length + 1)) return false;
+  return narratedTexts(story).every((t, i) => sentencesOf(t).length === c[i]);
 }
 
 export type Spot = { part: number; sentence: number };

@@ -8,7 +8,49 @@ import CLIP_LIST from "./word-audio.json";
 import NARRATION from "./narration.json";
 import { hasNarration, sentenceOfWords, sentencesOf } from "./narrate";
 
+/** Every word a child sees in a story: title, all parts and the moral. */
+const allText = (s: (typeof STORIES)[number]) => [s.title, ...s.parts.map((p) => p.text), s.moral].join(" ");
+const wordsOf = (text: string) => text.toLowerCase().match(/[a-z']+/g) ?? [];
+
+/** Family rule 1: no God or religion in any story. */
+const RELIGION = [
+  "god", "gods", "goddess", "bhagwan", "bhagavan", "ishwar", "allah", "jesus", "lord", "heaven", "hell",
+  "pray", "prayed", "prayer", "prays", "angel", "angels", "devil", "demon", "holy", "bless", "blessed",
+  "blessing", "worship", "temple", "church", "mosque", "soul", "spirit", "spirits", "puja", "mantra",
+];
+/** Family rule 2: no superstition, magic or luck. */
+const SUPERSTITION = [
+  "magic", "magical", "luck", "lucky", "unlucky", "curse", "cursed", "ghost", "ghosts", "witch", "wizard",
+  "fairy", "fairies", "jinx", "omen", "omens", "fate", "destiny", "horoscope", "astrology", "karma",
+  "miracle", "charm", "charms", "haunted", "superstition",
+];
+
 describe("story library", () => {
+  it("has no God or religion (family rule)", () => {
+    for (const s of STORIES) {
+      const bad = wordsOf(allText(s)).filter((w) => RELIGION.includes(w));
+      expect(bad, s.id).toEqual([]);
+    }
+  });
+
+  it("has no superstition, magic or luck (family rule)", () => {
+    for (const s of STORIES) {
+      const bad = wordsOf(allText(s)).filter((w) => SUPERSTITION.includes(w));
+      expect(bad, s.id).toEqual([]);
+    }
+  });
+
+  it("every story ends with a short moral (family rule)", () => {
+    for (const s of STORIES) {
+      expect(s.moral?.trim(), `${s.id} needs a moral`).toBeTruthy();
+      const sentences = sentencesOf(s.moral);
+      expect(sentences.length, `${s.id}: keep the moral to 1 or 2 sentences`).toBeLessThanOrEqual(2);
+      for (const line of sentences) expect(line.split(/\s+/).length, `${s.id}: ${line}`).toBeLessThanOrEqual(12);
+      // The moral sits in its own box. It should not also be the last line of the story.
+      expect(s.parts.at(-1)!.text.includes(s.moral), `${s.id}: moral is said twice`).toBe(false);
+    }
+  });
+
   it("every picture exists", () => {
     for (const s of STORIES) {
       expect(hasPic(s.pic), s.id).toBe(true);
@@ -29,7 +71,7 @@ describe("story library", () => {
   });
 
   it("each word can be said", () => {
-    for (const s of STORIES) for (const p of s.parts) for (const w of p.text.split(/\s+/)) expect(cleanWord(w), w).not.toBe("");
+    for (const s of STORIES) for (const w of [...s.parts.map((p) => p.text), s.moral].join(" ").split(/\s+/)) expect(cleanWord(w), w).not.toBe("");
   });
 
   it("cleans marks off a word before it is said", () => {
@@ -42,7 +84,7 @@ describe("story library", () => {
   it("every title and story word has a clip in Mary's voice", () => {
     const missing = new Set<string>();
     for (const s of STORIES)
-      for (const text of [s.title, ...s.parts.map((p) => p.text)])
+      for (const text of [s.title, ...s.parts.map((p) => p.text), s.moral])
         for (const w of text.split(/\s+/)) if (!clipFor(w)) missing.add(cleanWord(w).toLowerCase());
     // Fix: run `npm run make-word-audio`
     expect([...missing]).toEqual([]);

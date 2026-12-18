@@ -11,6 +11,7 @@ import { LionCover } from "./lion";
 import { MiceCover } from "./mice";
 import { PigsCover } from "./pigs";
 import { RaceCover } from "./race";
+import { RainbowCover } from "./rainbow";
 
 /**
  * Book covers, by story id. A story without a cover here shows its emoji on a coloured book.
@@ -29,4 +30,5 @@ export const STORY_COVERS: Record<string, ComponentType> = {
   "town-and-country-mouse": MiceCover,
   "dog-and-bone": BoneCover,
   "monkey-and-crocodile": CrocCover,
+  "riya-rainbow": RainbowCover,
 };

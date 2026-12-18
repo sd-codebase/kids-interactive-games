@@ -10,6 +10,7 @@ import { HEN_ART } from "./hen";
 import { LION_ART } from "./lion";
 import { MICE_ART } from "./mice";
 import { RACE_ART } from "./race";
+import { RAINBOW_ART } from "./rainbow";
 import { THREE_PIGS_ART } from "./three-pigs";
 
 /**
@@ -29,4 +30,5 @@ export const STORY_ART: Record<string, ComponentType> = {
   ...MICE_ART,
   ...BONE_ART,
   ...CROC_ART,
+  ...RAINBOW_ART,
 };

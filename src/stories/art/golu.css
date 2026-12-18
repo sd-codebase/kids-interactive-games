@@ -1,0 +1,43 @@
+/* Moves for "Golu and Bunty Say Sorry". They run only while the scene is on screen. */
+.st-art .anim.golu-flow { transform-origin: 50% 50%; animation-name: golu-flow; animation-duration: 3s; animation-timing-function: linear; }
+.st-art .anim.golu-ear { transform-origin: 80% 20%; animation-name: golu-ear; animation-duration: 2.2s; }
+.st-art .anim.golu-swing { transform-origin: 50% 0%; animation-name: golu-swing; animation-duration: 2.6s; }
+.st-art .anim.golu-spray { transform-origin: 50% 50%; animation-name: golu-spray; animation-duration: 1.2s; animation-timing-function: linear; }
+.st-art .anim.golu-ripple { transform-origin: 50% 50%; animation-name: golu-ripple; animation-duration: 1.6s; animation-timing-function: ease-out; }
+.st-art .anim.golu-tail { transform-origin: 0% 100%; animation-name: golu-tail; animation-duration: 1.8s; }
+.st-art .anim.golu-laugh { animation-name: golu-laugh; animation-duration: 0.5s; }
+.st-art .anim.golu-hover { transform-origin: 50% 50%; animation-name: golu-hover; animation-duration: 4s; }
+.st-art .anim.golu-leaf { transform-origin: 50% 50%; animation-name: golu-leaf; animation-duration: 1.6s; }
+.st-art .anim.golu-bob { transform-origin: 50% 50%; animation-name: golu-bob; animation-duration: 1.6s; }
+.st-art .anim.golu-pop { transform-origin: 50% 100%; animation-name: golu-pop; animation-duration: 1.2s; }
+/* These moves play a few times, then stop. */
+.st-art .anim.golu-tug { transform-origin: 50% 50%; animation-name: golu-tug; animation-duration: 0.5s; animation-iteration-count: 4; }
+.st-art .anim.golu-steps { animation-name: golu-steps; animation-duration: 0.5s; animation-iteration-count: 4; }
+.st-art .anim.golu-stomp { animation-name: golu-steps; animation-duration: 0.5s; animation-iteration-count: 4; animation-delay: 3.4s; }
+
+.st-art [class*="golu-"] { animation-play-state: paused; }
+.st-scene.live .st-art [class*="golu-"], .st-book-drawn.live .st-art [class*="golu-"] { animation-play-state: running; }
+
+@keyframes golu-flow { from { transform: translateX(0); } to { transform: translateX(100px); } }
+@keyframes golu-ear { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg); } }
+@keyframes golu-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes golu-spray {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  25% { transform: translate(32px, -30px) scale(1); }
+  50% { transform: translate(65px, -36px); }
+  75% { transform: translate(98px, -4px); }
+  90% { opacity: 1; }
+  100% { transform: translate(130px, 80px); opacity: 0; }
+}
+@keyframes golu-ripple { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes golu-tail { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes golu-laugh { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes golu-hover { 0%, 100% { transform: translate(-6px, 0); } 50% { transform: translate(6px, -4px); } }
+@keyframes golu-leaf { 0%, 100% { transform: translateX(-14px) rotate(-30deg); } 50% { transform: translateX(14px) rotate(30deg); } }
+@keyframes golu-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+@keyframes golu-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes golu-tug { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+@keyframes golu-steps { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art [class*="golu-"] { animation: none; } }

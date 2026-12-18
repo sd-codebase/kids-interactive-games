@@ -1,0 +1,26 @@
+/* Moves for "Meera Asks the Moon". They run only while the scene (or cover) is on screen. */
+.st-art .moon-twinkle { transform-origin: 50% 50%; animation-name: moon-twinkle; animation-duration: 2.8s; animation-play-state: paused; }
+.st-art .moon-glow { transform-origin: 50% 50%; animation-name: moon-glow; animation-duration: 2.4s; animation-direction: alternate; animation-play-state: paused; }
+.st-art .moon-chuckle { transform-origin: 50% 100%; animation-name: moon-chuckle; animation-duration: 2.4s; animation-play-state: paused; }
+.st-art .moon-bob { transform-origin: 50% 50%; animation-name: moon-bob; animation-duration: 1.8s; animation-play-state: paused; }
+.st-art .moon-curtain { transform-origin: 50% 0%; animation-name: moon-curtain; animation-duration: 6s; animation-play-state: paused; }
+.st-art .moon-ha { transform-origin: 50% 50%; animation-name: moon-ha; animation-duration: 2.4s; animation-timing-function: ease-out; animation-play-state: paused; }
+.st-art .moon-drift { transform-origin: 50% 50%; animation-name: moon-drift; animation-duration: 14s; animation-direction: alternate; animation-play-state: paused; }
+
+.st-scene.live .st-art .moon-twinkle, .st-book-drawn.live .st-art .moon-twinkle,
+.st-scene.live .st-art .moon-glow, .st-book-drawn.live .st-art .moon-glow,
+.st-scene.live .st-art .moon-chuckle, .st-book-drawn.live .st-art .moon-chuckle,
+.st-scene.live .st-art .moon-bob, .st-book-drawn.live .st-art .moon-bob,
+.st-scene.live .st-art .moon-curtain, .st-book-drawn.live .st-art .moon-curtain,
+.st-scene.live .st-art .moon-ha, .st-book-drawn.live .st-art .moon-ha,
+.st-scene.live .st-art .moon-drift, .st-book-drawn.live .st-art .moon-drift { animation-play-state: running; }
+
+@keyframes moon-twinkle { 0%, 100% { transform: scale(0.7); opacity: 0.5; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes moon-glow { from { opacity: 0.65; transform: scale(0.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes moon-chuckle { 0%, 40%, 100% { transform: rotate(0); } 8% { transform: rotate(-2.5deg) translateY(-3px); } 16% { transform: rotate(2.5deg); } 24% { transform: rotate(-2deg) translateY(-3px); } 32% { transform: rotate(1.5deg); } }
+@keyframes moon-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes moon-curtain { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(2deg); } }
+@keyframes moon-ha { 0% { transform: translate(0, 0) scale(0.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(14px, -46px) scale(1.1); opacity: 0; } }
+@keyframes moon-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="moon-"] { animation: none; } }

@@ -8,6 +8,7 @@ import { SoundToggle } from "../app/SoundToggle";
 import { UiIcon } from "../art/soft3d/UiIcon";
 import { STORY_COVERS } from "./covers";
 import { useOnScreen } from "./parts";
+import { LiveContext } from "./art/play";
 import "./stories.css";
 
 const SHELVES: { id: Story["shelf"]; title: string }[] = [
@@ -56,7 +57,9 @@ function Book({ story: s, read }: { story: Story; read: boolean }) {
   if (Cover)
     return (
       <Link ref={ref} to={`/stories/${s.id}`} className={`st-book st-book-drawn ${on ? "live" : ""}`} style={{ ["--book" as string]: s.color }}>
-        <Cover />
+        <LiveContext.Provider value={on}>
+          <Cover />
+        </LiveContext.Provider>
         <span className="st-book-ribbon">{s.title}</span>
         <span className="st-book-spine" aria-hidden="true" />
         {read && (

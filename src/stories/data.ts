@@ -499,6 +499,256 @@ export const STORIES: Story[] = [
       },
     ],
   },
+  {
+    id: "aarav-ice",
+    title: "Aarav's Ice Test",
+    pic: "ice",
+    color: "#38bdf8",
+    shelf: "short",
+    moral: "A fair test changes only one thing. Then you can trust the answer.",
+    parts: [
+      {
+        scene: { place: "home", actors: [a("boy", "bounce", 35, 60), a("ice", "float", 60, 45, 0.8), a("woman", "still", 75, 58)] },
+        text: "Aarav had two ice cubes. \"Which one will melt first?\" he asked. Amma smiled. \"Let us find out with a test.\"",
+        art: "ice-1",
+      },
+      {
+        scene: { place: "grass", actors: [a("ice", "shake", 30, 65, 0.7), a("sun", "spin", 25, 20, 0.9), a("tree", "sway", 75, 45, 1.2), a("ice", "still", 75, 70, 0.7)] },
+        text: "Aarav put one ice cube in the hot sun. He put the other one in the cool shade. Both cubes were the same size.",
+        art: "ice-2",
+      },
+      {
+        scene: { place: "grass", actors: [a("boy", "bounce", 50, 60), a("water", "float", 30, 72, 0.6), a("sun", "spin", 25, 20, 0.9)] },
+        text: "Aarav waited and watched. The ice in the sun got small fast. Soon it was just a puddle of water.",
+        art: "ice-3",
+      },
+      {
+        scene: { place: "grass", actors: [a("ice", "bounce", 72, 68, 0.7), a("boy", "bounce", 45, 60), a("woman", "still", 20, 58)] },
+        text: "The ice in the shade was still there. \"Heat makes ice melt faster!\" said Aarav. Amma clapped. \"You did a fair test.\"",
+        art: "ice-4",
+      },
+    ],
+  },
+  {
+    id: "one-leaf",
+    title: "One Leaf for Two",
+    pic: "leaf",
+    color: "#22c55e",
+    shelf: "short",
+    moral: "A true friend shares, even when there is not much.",
+    parts: [
+      {
+        scene: { place: "woods", actors: [a("rabbit", "still", 45, 65), a("leaf", "sway", 45, 40, 1.4), a("rain", "fall", 75, 30, 0.6)] },
+        text: "A little rabbit sat under a big green leaf. Drip, drop, the rain began to fall.",
+        art: "leaf-1",
+      },
+      {
+        scene: { place: "woods", actors: [a("squirrel", "shake", 70, 65), a("rabbit", "still", 35, 65), a("rain", "fall", 55, 25, 0.6)] },
+        text: "A wet squirrel ran by. She was cold and shaking. \"Can I sit with you?\" she asked.",
+        art: "leaf-2",
+      },
+      {
+        scene: { place: "woods", actors: [a("rabbit", "bounce", 42, 65), a("squirrel", "walk", 58, 65), a("leaf", "sway", 50, 40, 1.4)] },
+        text: "The leaf was small for two. But the rabbit moved over. \"Come in, friend,\" he said.",
+        art: "leaf-3",
+      },
+      {
+        scene: { place: "grass", actors: [a("rabbit", "bounce", 40, 65), a("squirrel", "bounce", 60, 65), a("sun", "spin", 80, 20, 0.9)] },
+        text: "They sat close and stayed warm. When the sun came out, they played together all day.",
+        art: "leaf-4",
+      },
+    ],
+  },
+  {
+    id: "papa-tired",
+    title: "Papa's Tired Day",
+    pic: "man",
+    color: "#f97316",
+    shelf: "short",
+    moral: "Our parents work hard for us. We can help them too.",
+    parts: [
+      {
+        scene: { place: "night", actors: [a("man", "walk", 40, 60), a("house", "still", 70, 55, 1.1), a("moon", "float", 80, 20, 0.7)] },
+        text: "Papa came home late from work. His feet hurt. His eyes looked tired.",
+        art: "papa-1",
+      },
+      {
+        scene: { place: "home", actors: [a("girl", "walk", 35, 60), a("water", "float", 50, 55, 0.6), a("man", "still", 70, 60)] },
+        text: "Kavya saw him. She brought Papa a glass of cool water. Then she put his slippers by the chair.",
+        art: "papa-2",
+      },
+      {
+        scene: { place: "home", actors: [a("girl", "bounce", 40, 60), a("ball", "bounce", 60, 72, 0.6), a("man", "still", 75, 60)] },
+        text: "Kavya picked up her toys from the floor. She set the plates for dinner. Papa looked at her and smiled.",
+        art: "papa-3",
+      },
+      {
+        scene: { place: "home", actors: [a("man", "still", 45, 60), a("girl", "bounce", 58, 62), a("heart", "float", 52, 30, 0.8)] },
+        text: "\"Thank you, Kavya,\" said Papa. \"You made my tired day happy.\" Kavya gave him a big hug.",
+        art: "papa-4",
+      },
+    ],
+  },
+  {
+    id: "meera-moon",
+    title: "Meera Asks the Moon",
+    pic: "moon",
+    color: "#6366f1",
+    shelf: "long",
+    moral: "When something seems strange, ask why. A simple test can show the answer.",
+    parts: [
+      {
+        scene: { place: "night", actors: [a("moon", "float", 65, 25, 1.2), a("girl", "still", 35, 65), a("star", "spin", 20, 20, 0.5)] },
+        text: "One night, Meera saw a round, bright moon. A week later, the moon was only half. \"Who is eating the moon?\" she asked.",
+        art: "moon-1",
+      },
+      {
+        scene: { place: "home", actors: [a("man", "bounce", 40, 60), a("girl", "still", 60, 62), a("moon", "float", 80, 25, 0.6)] },
+        text: "Papa laughed. \"Nobody eats the moon,\" he said. \"Let us find out why it changes. We will make a test.\"",
+        art: "moon-2",
+      },
+      {
+        scene: { place: "home", actors: [a("sun", "spin", 30, 40, 0.9), a("ball", "float", 65, 45, 0.7), a("man", "still", 75, 62)] },
+        text: "Papa put a lamp on the table. \"This lamp is the sun,\" he said. He gave Meera a white ball on a stick. \"This ball is the moon.\"",
+        art: "moon-3",
+      },
+      {
+        scene: { place: "home", actors: [a("girl", "spin", 50, 60), a("ball", "float", 65, 40, 0.6), a("sun", "spin", 20, 40, 0.8)] },
+        text: "\"Your head is the Earth,\" said Papa. \"Now hold the moon and turn around slowly.\" Meera turned and watched the ball.",
+        art: "moon-4",
+      },
+      {
+        scene: { place: "home", actors: [a("ball", "grow", 50, 40, 0.9), a("sun", "spin", 20, 40, 0.8), a("girl", "still", 50, 70)] },
+        text: "Meera saw the lamp light up one half of the ball. As she turned, she saw more light, then less light. Once it looked full. Once it looked half.",
+        art: "moon-5",
+      },
+      {
+        scene: { place: "night", actors: [a("moon", "float", 60, 25, 1.1), a("girl", "bounce", 35, 65), a("man", "still", 50, 63)] },
+        text: "\"The sun always lights half the moon!\" said Meera. \"We just see different parts as it goes around us.\" Papa smiled. \"That is right.\"",
+        art: "moon-6",
+      },
+    ],
+  },
+  {
+    id: "sink-float",
+    title: "Sink or Float?",
+    pic: "water",
+    color: "#0891b2",
+    shelf: "long",
+    moral: "Guess first, then test. A good friend helps you learn when you are wrong.",
+    parts: [
+      {
+        scene: { place: "grass", actors: [a("girl", "bounce", 35, 60), a("boy", "bounce", 65, 60), a("water", "float", 50, 72, 0.8)] },
+        text: "Zoya and her friend Kabir had a tub of water. They also had a box of things. \"Let us play a game,\" said Zoya.",
+        art: "float-1",
+      },
+      {
+        scene: { place: "grass", actors: [a("boy", "still", 35, 60), a("leaf", "float", 60, 65, 0.7), a("water", "still", 60, 75, 0.8)] },
+        text: "\"First we guess. Then we test,\" said Kabir. He held up a big leaf. \"I think it will float.\" He put it in. It floated!",
+        art: "float-2",
+      },
+      {
+        scene: { place: "grass", actors: [a("girl", "still", 35, 60), a("coin", "fall", 60, 60, 0.5), a("water", "still", 60, 75, 0.8)] },
+        text: "Zoya held up a small coin. \"It is tiny, so it will float,\" she said. She dropped it in. Plop! The coin sank to the bottom.",
+        art: "float-3",
+      },
+      {
+        scene: { place: "grass", actors: [a("girl", "still", 35, 60), a("boy", "bounce", 65, 60), a("heart", "float", 50, 30, 0.6)] },
+        text: "\"My guess was wrong,\" said Zoya. Kabir did not laugh. \"That is fine,\" he said. \"A wrong guess helps us learn.\"",
+        art: "float-4",
+      },
+      {
+        scene: { place: "grass", actors: [a("spoon", "fall", 35, 60, 0.6), a("water", "still", 50, 75, 0.8), a("boy", "still", 75, 60)] },
+        text: "They tested a cork, a stone and a spoon. They wrote down every answer. The cork floated. The stone and spoon sank.",
+        art: "float-5",
+      },
+      {
+        scene: { place: "grass", actors: [a("girl", "bounce", 40, 60), a("boy", "bounce", 60, 60), a("star", "spin", 50, 25, 0.6)] },
+        text: "\"Size does not tell us,\" said Zoya. \"The stuff it is made of matters too.\" They shook hands. \"Good test, partner!\"",
+        art: "float-6",
+      },
+    ],
+  },
+  {
+    id: "golu-bunty",
+    title: "Golu and Bunty Say Sorry",
+    pic: "elephant",
+    color: "#a855f7",
+    shelf: "long",
+    moral: "Saying sorry makes a friendship strong. Sharing keeps it happy.",
+    parts: [
+      {
+        scene: { place: "grass", actors: [a("elephant", "walk", 35, 60, 1.2), a("monkey", "bounce", 62, 55), a("tree", "sway", 80, 45, 1.2)] },
+        text: "Golu the elephant and Bunty the monkey were best friends. Every day they played by the river.",
+        art: "golu-1",
+      },
+      {
+        scene: { place: "grass", actors: [a("elephant", "shake", 30, 60, 1.2), a("mango", "float", 50, 45, 0.7), a("monkey", "shake", 70, 58)] },
+        text: "One day they found one big, sweet mango. \"It is mine!\" said Golu. \"No, it is mine!\" said Bunty.",
+        art: "golu-2",
+      },
+      {
+        scene: { place: "sea", actors: [a("mango", "float", 50, 60, 0.6), a("elephant", "walk", 20, 55, 1.1), a("monkey", "still", 80, 55)] },
+        text: "They pulled and pulled. The mango fell in the river and floated away. Golu walked off angry. Bunty sat alone.",
+        art: "golu-3",
+      },
+      {
+        scene: { place: "grass", actors: [a("elephant", "still", 30, 60, 1.2), a("monkey", "still", 70, 60), a("tree", "sway", 50, 45, 1)] },
+        text: "The next day, Golu felt sad. Playing alone was no fun. Bunty felt sad too. He missed his big friend.",
+        art: "golu-4",
+      },
+      {
+        scene: { place: "grass", actors: [a("monkey", "walk", 60, 60), a("elephant", "still", 35, 60, 1.2), a("heart", "float", 48, 30, 0.7)] },
+        text: "Bunty went to Golu. \"I am sorry,\" he said. \"I was greedy.\" Golu lowered his trunk. \"I am sorry too,\" he said.",
+        art: "golu-5",
+      },
+      {
+        scene: { place: "grass", actors: [a("monkey", "bounce", 60, 55), a("elephant", "bounce", 35, 60, 1.2), a("mango", "float", 48, 40, 0.6)] },
+        text: "Bunty climbed a tree and found two mangoes. He gave one to Golu. They ate together and laughed again.",
+        art: "golu-6",
+      },
+    ],
+  },
+  {
+    id: "amma-sick",
+    title: "When Amma Was Sick",
+    pic: "bed",
+    color: "#ec4899",
+    shelf: "long",
+    moral: "When someone we love is sick, we help them. Doctors, medicine and rest make us well.",
+    parts: [
+      {
+        scene: { place: "home", actors: [a("bed", "still", 50, 62, 1.2), a("woman", "still", 50, 50), a("sun", "spin", 80, 20, 0.7)] },
+        text: "One morning, Amma did not get up. Her head felt very hot. \"Amma has a fever,\" said Papa.",
+        art: "sick-1",
+      },
+      {
+        scene: { place: "home", actors: [a("thermometer", "shake", 45, 45, 0.8), a("man", "still", 30, 60), a("bed", "still", 65, 62, 1)] },
+        text: "Papa used a thermometer. \"It is a little high,\" he said. \"We will call the doctor.\"",
+        art: "sick-2",
+      },
+      {
+        scene: { place: "home", actors: [a("doctor", "walk", 35, 58), a("bed", "still", 65, 62, 1), a("heart", "float", 50, 25, 0.6)] },
+        text: "The doctor came and checked Amma. \"It is a germ that makes fever,\" she said. \"She needs medicine, water and rest.\"",
+        art: "sick-3",
+      },
+      {
+        scene: { place: "home", actors: [a("boy", "walk", 35, 60), a("water", "float", 55, 55, 0.6), a("bed", "still", 72, 62, 1)] },
+        text: "Rohan wanted to help. He filled Amma's water glass. He played quietly so she could sleep.",
+        art: "sick-4",
+      },
+      {
+        scene: { place: "home", actors: [a("boy", "bounce", 35, 60), a("man", "still", 60, 60), a("water", "float", 80, 50, 0.6)] },
+        text: "Rohan and Papa made soft rice and dal. Rohan washed his hands first. \"Clean hands stop germs,\" he said.",
+        art: "sick-5",
+      },
+      {
+        scene: { place: "home", actors: [a("woman", "bounce", 45, 60), a("boy", "bounce", 58, 62), a("heart", "float", 52, 30, 0.8)] },
+        text: "After three days, Amma felt better. She hugged Rohan tight. \"You took such good care of me,\" she said.",
+        art: "sick-6",
+      },
+    ],
+  },
 ];
 
 export const findStory = (id: string | undefined): Story | undefined => STORIES.find((s) => s.id === id);

@@ -9,6 +9,7 @@ import "./covers-rainbow.css";
  * After the rain, Riya and Papa stand under a big rainbow and hold hands.
  * Riya points up at it. Raindrops shine. Both are seen from behind, so no faces.
  * The rainbow goes red on the outside to violet on the inside.
+ * It draws itself band by band when the cover shows. Drops twinkle and Riya bobs.
  */
 
 /** A shining raindrop. Middle on (x, y). */
@@ -56,7 +57,7 @@ export function RainbowCover() {
       {/* No sun in the sky: it is behind Riya and Papa. A rainbow only shows up then. */}
 
       {/* The big rainbow: red on the outside, violet on the inside */}
-      <Rainbow cx={150} cy={300} r={150} w={11} />
+      <Rainbow cx={150} cy={300} r={150} w={11} draw={0.3} />
 
       {/* Hills and wet grass */}
       <path d="M0 278 Q80 258 160 272 T300 266 V400 H0 Z" fill="#a8db88" />
@@ -64,6 +65,9 @@ export function RainbowCover() {
       <g transform="translate(232 372)">
         <ellipse rx="52" ry="10" fill="#9fd8f5" stroke="#5fae45" strokeWidth="2" />
         <ellipse cx="-14" cy="-2" rx="16" ry="2.5" fill="#fff" opacity="0.6" />
+        <Move move="cov-rb-ripple">
+          <ellipse rx="24" ry="4.5" fill="none" stroke="#fff" strokeWidth="2" />
+        </Move>
       </g>
 
       {/* Shining raindrops */}
@@ -72,6 +76,8 @@ export function RainbowCover() {
       <Drop x={150} y={176} s={0.9} delay={-1.8} />
       <Drop x={262} y={250} s={0.8} delay={-0.7} />
       <Drop x={40} y={262} s={0.8} delay={-2.2} />
+      <Drop x={110} y={130} s={0.7} delay={-1.5} />
+      <Drop x={196} y={232} s={0.75} delay={-0.4} />
 
       {/* Papa and Riya hold hands */}
       {/* Long shadows point to the rainbow: the sun is behind them */}
@@ -85,7 +91,9 @@ export function RainbowCover() {
         <Papa right="hold" />
       </g>
       <g transform={`translate(${rx} 384) scale(${s})`}>
-        <Riya left="hold" right="up" />
+        <Move move="cov-rb-bob">
+          <Riya left="hold" right="up" />
+        </Move>
       </g>
     </CoverArt>
   );

@@ -1,8 +1,12 @@
 /* Gentle moves for the "Riya Makes a Rainbow" cover (covers/rainbow.tsx). They run only while the cover is on screen. */
 .st-art .anim.cov-rb-twinkle { transform-origin: 50% 50%; animation-name: cov-rb-twinkle; animation-duration: 2.6s; }
 .st-art .anim.cov-rb-glow { transform-origin: 50% 50%; animation-name: cov-rb-glow; animation-duration: 5s; animation-direction: alternate; }
+.st-art .anim.cov-rb-bob { animation-name: cov-rb-bob; animation-duration: 1.6s; }
+.st-art .anim.cov-rb-ripple { transform-origin: 50% 50%; animation-name: cov-rb-ripple; animation-duration: 3s; animation-timing-function: ease-out; }
 
 @keyframes cov-rb-twinkle { 0%, 100% { transform: scale(0.8); opacity: 0.55; } 50% { transform: scale(1.1); opacity: 1; } }
 @keyframes cov-rb-glow { from { opacity: 0.65; } to { opacity: 1; } }
+@keyframes cov-rb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes cov-rb-ripple { 0% { transform: scale(0.4); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-rb-"] { animation: none; } }

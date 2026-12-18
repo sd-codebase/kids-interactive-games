@@ -1,0 +1,28 @@
+/* Moves for "Papa's Tired Day". They run only while the scene (or cover) is on screen. */
+.st-art .anim.papa-twinkle { transform-origin: 50% 50%; animation-name: papa-twinkle; animation-duration: 2.8s; }
+.st-art .anim.papa-glow { transform-origin: 50% 50%; animation-name: papa-glow; animation-duration: 3.6s; animation-direction: alternate; }
+.st-art .anim.papa-sway { transform-origin: 50% 0%; animation-name: papa-sway; animation-duration: 1.8s; }
+.st-art .anim.papa-tick { transform-origin: 50% 100%; animation-name: papa-tick; animation-duration: 60s; animation-timing-function: linear; }
+.st-art .anim.papa-ripple { transform-origin: 50% 50%; animation-name: papa-ripple; animation-duration: 2.2s; }
+.st-art .anim.papa-firefly { transform-origin: 50% 50%; animation-name: papa-firefly; animation-duration: 4.2s; }
+.st-art .anim.papa-lean { transform-origin: 50% 100%; animation-name: papa-lean; animation-duration: 3.2s; }
+
+.st-art .papa-twinkle, .st-art .papa-glow, .st-art .papa-sway, .st-art .papa-tick,
+.st-art .papa-ripple, .st-art .papa-firefly, .st-art .papa-lean { animation-play-state: paused; }
+.st-scene.live .st-art .papa-twinkle, .st-book-drawn.live .st-art .papa-twinkle,
+.st-scene.live .st-art .papa-glow, .st-book-drawn.live .st-art .papa-glow,
+.st-scene.live .st-art .papa-sway, .st-book-drawn.live .st-art .papa-sway,
+.st-scene.live .st-art .papa-tick, .st-book-drawn.live .st-art .papa-tick,
+.st-scene.live .st-art .papa-ripple, .st-book-drawn.live .st-art .papa-ripple,
+.st-scene.live .st-art .papa-firefly, .st-book-drawn.live .st-art .papa-firefly,
+.st-scene.live .st-art .papa-lean, .st-book-drawn.live .st-art .papa-lean { animation-play-state: running; }
+
+@keyframes papa-twinkle { 0%, 100% { transform: scale(0.7); opacity: 0.5; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes papa-glow { from { opacity: 0.65; } to { opacity: 1; } }
+@keyframes papa-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes papa-tick { to { transform: rotate(360deg); } }
+@keyframes papa-ripple { 0%, 100% { transform: scaleX(0.85); opacity: 0.6; } 50% { transform: scaleX(1); opacity: 1; } }
+@keyframes papa-firefly { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 30% { opacity: 1; } 50% { transform: translate(14px, -10px); opacity: 0.9; } 80% { transform: translate(-6px, -4px); opacity: 0.3; } }
+@keyframes papa-lean { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="papa-"] { animation: none; } }

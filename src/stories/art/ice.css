@@ -1,0 +1,26 @@
+/* Moves for "Aarav's Ice Test". They run only while the scene (or cover) is on screen. */
+.st-art .ice-mist { transform-origin: 50% 100%; animation-name: ice-mist; animation-duration: 3s; animation-timing-function: ease-out; animation-play-state: paused; }
+.st-art .ice-shimmer { transform-origin: 50% 100%; animation-name: ice-shimmer; animation-duration: 1.6s; animation-play-state: paused; }
+.st-art .ice-glint { transform-origin: 50% 50%; animation-name: ice-glint; animation-duration: 2.4s; animation-play-state: paused; }
+.st-art .ice-glow { transform-origin: 50% 50%; animation-name: ice-glow; animation-duration: 2.6s; animation-direction: alternate; animation-play-state: paused; }
+.st-art .ice-fall { transform-origin: 50% 0%; animation-name: ice-fall; animation-duration: 1.4s; animation-timing-function: ease-in; animation-play-state: paused; }
+.st-art .ice-ripple { transform-origin: 50% 50%; animation-name: ice-ripple; animation-duration: 2.6s; animation-timing-function: ease-out; animation-play-state: paused; }
+.st-art .ice-bob { transform-origin: 50% 50%; animation-name: ice-bob; animation-duration: 2s; animation-play-state: paused; }
+
+.st-scene.live .st-art .ice-mist, .st-book-drawn.live .st-art .ice-mist,
+.st-scene.live .st-art .ice-shimmer, .st-book-drawn.live .st-art .ice-shimmer,
+.st-scene.live .st-art .ice-glint, .st-book-drawn.live .st-art .ice-glint,
+.st-scene.live .st-art .ice-glow, .st-book-drawn.live .st-art .ice-glow,
+.st-scene.live .st-art .ice-fall, .st-book-drawn.live .st-art .ice-fall,
+.st-scene.live .st-art .ice-ripple, .st-book-drawn.live .st-art .ice-ripple,
+.st-scene.live .st-art .ice-bob, .st-book-drawn.live .st-art .ice-bob { animation-play-state: running; }
+
+@keyframes ice-mist { 0% { transform: translateY(6px) scaleX(0.8); opacity: 0; } 30% { opacity: 0.85; } 100% { transform: translateY(-24px) scaleX(1.25); opacity: 0; } }
+@keyframes ice-shimmer { 0%, 100% { transform: translateX(0) skewX(0deg); opacity: 0.35; } 50% { transform: translateX(4px) skewX(10deg); opacity: 0.75; } }
+@keyframes ice-glint { 0%, 100% { transform: scale(0.6); opacity: 0.3; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes ice-glow { from { transform: scale(0.94); opacity: 0.55; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes ice-fall { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes ice-ripple { 0% { transform: scale(0.4); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes ice-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="ice-"] { animation: none; } }

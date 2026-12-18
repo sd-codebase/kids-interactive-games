@@ -12,6 +12,13 @@ import { MICE_ART } from "./mice";
 import { RACE_ART } from "./race";
 import { RAINBOW_ART } from "./rainbow";
 import { THREE_PIGS_ART } from "./three-pigs";
+import { SICK_ART } from "./sick";
+import { GOLU_ART } from "./golu";
+import { FLOAT_ART } from "./float";
+import { MOON_ART } from "./moon";
+import { PAPA_ART } from "./papa";
+import { LEAF_ART } from "./leaf";
+import { ICE_ART } from "./ice";
 
 /**
  * Hand-drawn story pictures, by id. A story part with `art` shows one of these.
@@ -31,4 +38,11 @@ export const STORY_ART: Record<string, ComponentType> = {
   ...BONE_ART,
   ...CROC_ART,
   ...RAINBOW_ART,
+  ...SICK_ART,
+  ...GOLU_ART,
+  ...FLOAT_ART,
+  ...MOON_ART,
+  ...PAPA_ART,
+  ...LEAF_ART,
+  ...ICE_ART,
 };

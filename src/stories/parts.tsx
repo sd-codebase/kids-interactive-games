@@ -3,6 +3,7 @@ import { sentenceOfWords } from "./narrate";
 import type { Scene } from "./data";
 import { Pic } from "../art/Pic";
 import { STORY_ART } from "./art";
+import { LiveContext } from "./art/play";
 import { notify } from "../shared/notify";
 import { loadSettings } from "../shared/settings";
 import { speakWord } from "../shared/speak";
@@ -28,7 +29,9 @@ export function SceneView({ scene, art, className = "" }: { scene: Scene; art?: 
   if (Drawn)
     return (
       <div ref={ref} className={`st-scene st-drawn ${on ? "live" : ""} ${className}`} aria-hidden="true">
-        <Drawn />
+        <LiveContext.Provider value={on}>
+          <Drawn />
+        </LiveContext.Provider>
       </div>
     );
   return (

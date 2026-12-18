@@ -1,5 +1,6 @@
-import { useId, type ComponentType } from "react";
+import { useId, type ComponentType, type ReactNode } from "react";
 import { Art, Butterfly, Move, Place, Sun, Tree, W, H } from "./kit";
+import { Appear, Draw, Step } from "./play";
 import "./rainbow.css";
 
 /**
@@ -31,17 +32,32 @@ const SHOE = "#5b3a1e";
 
 // ---------------- The rainbow ----------------
 
-/** A rainbow arc. Middle of the circle at (cx, cy), outer edge at radius r, each band w wide. */
-export function Rainbow({ cx, cy, r, w, opacity = 0.85 }: { cx: number; cy: number; r: number; w: number; opacity?: number }) {
+/**
+ * A rainbow arc. Middle of the circle at (cx, cy), outer edge at radius r, each band w wide.
+ * With `draw`, the bands draw themselves one by one from that second: red first, violet last.
+ */
+export function Rainbow({ cx, cy, r, w, opacity = 0.85, draw }: { cx: number; cy: number; r: number; w: number; opacity?: number; draw?: number }) {
   const inner = r - BANDS.length * w;
+  const glow = <path d={`M${cx - inner} ${cy} A${inner} ${inner} 0 0 1 ${cx + inner} ${cy} Z`} fill="#fff" opacity="0.18" />;
   return (
     <Move move="rb-glow">
       {/* The sky inside a rainbow is a little brighter */}
-      <path d={`M${cx - inner} ${cy} A${inner} ${inner} 0 0 1 ${cx + inner} ${cy} Z`} fill="#fff" opacity="0.18" />
-      <g fill="none" opacity={opacity}>
+      {draw === undefined ? (
+        glow
+      ) : (
+        <Step from={{ opacity: 0 }} to={{ opacity: 1 }} at={draw + 1.6} dur={1}>
+          {glow}
+        </Step>
+      )}
+      <g fill="none" opacity={draw === undefined ? opacity : 1}>
         {BANDS.map((c, i) => {
           const rr = r - w / 2 - i * w;
-          return <path key={c} d={`M${cx - rr} ${cy} A${rr} ${rr} 0 0 1 ${cx + rr} ${cy}`} stroke={c} strokeWidth={w + 0.6} />;
+          const d = `M${cx - rr} ${cy} A${rr} ${rr} 0 0 1 ${cx + rr} ${cy}`;
+          return draw === undefined ? (
+            <path key={c} d={d} stroke={c} strokeWidth={w + 0.6} />
+          ) : (
+            <Draw key={c} d={d} stroke={c} width={w + 0.6} cap="butt" opacity={opacity} at={draw + i * 0.28} dur={1.4} />
+          );
         })}
       </g>
     </Move>
@@ -70,7 +86,7 @@ function RiyaArmPath({ side, arm }: { side: -1 | 1; arm: RiyaArm }) {
 }
 
 /** Riya from behind: dark hair in two short pigtails, a pink dress. Feet at (0, 0). About 120 tall. */
-export function Riya({ left = "down", right = "down", kneel }: { left?: RiyaArm; right?: RiyaArm; kneel?: boolean }) {
+export function Riya({ left = "down", right = "down", kneel, raise }: { left?: RiyaArm; right?: RiyaArm; kneel?: boolean; raise?: number }) {
   return (
     <g>
       {kneel ? (
@@ -89,7 +105,14 @@ export function Riya({ left = "down", right = "down", kneel }: { left?: RiyaArm;
       )}
       <g transform={kneel ? "translate(0 24)" : undefined}>
         <RiyaArmPath side={-1} arm={left} />
-        <RiyaArmPath side={1} arm={right} />
+        {raise === undefined ? (
+          <RiyaArmPath side={1} arm={right} />
+        ) : (
+          // The right arm swings up from her side at `raise` seconds. It turns at the shoulder.
+          <Step from={{ rotate: 125 }} to={{ rotate: 0 }} at={raise} dur={0.7} ease="backOut" origin="0% 100%">
+            <RiyaArmPath side={1} arm={right} />
+          </Step>
+        )}
         {/* Dress with little yellow dots */}
         <path d="M-12 -78 Q0 -82 12 -78 L29 -30 Q0 -22 -29 -30 Z" fill={DRESS} stroke={DRESS_LINE} strokeWidth="2.5" strokeLinejoin="round" />
         <g fill="#fde68a">
@@ -254,7 +277,7 @@ function WetTree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 /** Sky after rain, a rainbow, hills, little houses and wet grass. */
-function AfterRain({ cx, r, w }: { cx: number; r: number; w: number }) {
+function AfterRain({ cx, r, w, draw, sky }: { cx: number; r: number; w: number; draw?: number; sky?: ReactNode }) {
   const id = useId().replace(/:/g, "");
   return (
     <g>
@@ -271,9 +294,11 @@ function AfterRain({ cx, r, w }: { cx: number; r: number; w: number }) {
       <rect width={W} height={H} fill={`url(#rbsky${id})`} />
       {/* No sun in this sky: a rainbow shows up only when the sun is BEHIND you.
           The long shadows on the grass show where the sun is. */}
-      <Rainbow cx={cx} cy={292} r={r} w={w} />
+      <Rainbow cx={cx} cy={292} r={r} w={w} draw={draw} />
       <RainCloud x={690} y={48} s={0.8} delay={-4} />
       <RainCloud x={250} y={40} s={0.6} delay={-9} />
+      {/* Extra sky things that go in front of the rainbow, like rain clouds going away */}
+      {sky}
       {/* Far hills */}
       <path d="M0 262 Q150 226 320 254 T640 244 T800 256 V400 H0 Z" fill="#a8db88" />
       <Place x={cx - r * 0.62} y={262} s={0.62}>
@@ -300,11 +325,23 @@ const SILL = 236;
 const GLASS_X = 170;
 
 /** A clear glass of water. Its base sits on (0, 0). */
-export function WaterGlass() {
-  return (
+export function WaterGlass({ fill }: { fill?: number }) {
+  const water = (
     <g>
       <path d="M-17 -40 L-15 -3 H15 L17 -40 Z" fill="#7cc8f2" opacity="0.65" />
       <ellipse cx="0" cy="-40" rx="17" ry="3.5" fill="#bfe6ff" />
+    </g>
+  );
+  return (
+    <g>
+      {/* With `fill`, the water rises from the bottom from that second */}
+      {fill === undefined ? (
+        water
+      ) : (
+        <Step from={{ scaleY: 0.02, opacity: 0 }} to={{ scaleY: 1, opacity: 1 }} at={fill} dur={2} ease="easeOut" origin="50% 100%">
+          {water}
+        </Step>
+      )}
       <path d="M-19 -52 L-16 0 H16 L19 -52" fill="#e0f2fe" fillOpacity="0.25" stroke="#7aa9c9" strokeWidth="2.5" strokeLinejoin="round" />
       <ellipse cx="0" cy="-52" rx="19" ry="4" fill="none" stroke="#7aa9c9" strokeWidth="2" />
       <path d="M-11 -44 L-9 -8" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
@@ -353,7 +390,7 @@ function Room() {
       <path d="M272 40 Q250 140 266 250 H234 Q244 140 230 40 Z" fill="#fb923c" stroke="#c2410c" strokeWidth="2" />
       <rect x="0" y="34" width="282" height="8" rx="4" fill="#8a5a2c" />
       {/* A little plant on the sill */}
-      <g transform={`translate(222 ${SILL})`}>
+      <g transform={`translate(74 ${SILL})`}>
         <path d="M-8 -12 Q-16 -28 -6 -34 M0 -12 Q0 -34 6 -40 M6 -12 Q16 -24 14 -32" stroke="#3f7f2c" strokeWidth="4" fill="none" strokeLinecap="round" />
         <path d="M-10 0 L-12 -14 H12 L10 0 Z" fill="#c2410c" stroke="#7c2d12" strokeWidth="2" />
       </g>
@@ -388,30 +425,44 @@ function SunBeam({ toGlass }: { toGlass?: boolean }) {
   );
 }
 
-/** The fan of colours that comes out of the glass and lands on the floor. Red goes farthest. */
-function Spectrum() {
+/**
+ * The fan of colours that comes out of the glass and lands on the floor. Red goes farthest.
+ * With `at`, the seven rays draw themselves one by one from that second, then the floor patch shows.
+ */
+function Spectrum({ at = 0 }: { at?: number }) {
   const apexX = GLASS_X + 16;
   const top = 350;
   return (
     <g>
-      <Move move="rb-beam">
-        <g opacity="0.4">
+      {/* Seven coloured rays come out of the glass, one after another */}
+      {BANDS.map((c, i) => {
+        const ay = SILL - 36 + i * 3;
+        const xm = 460 - i * 20;
+        return <Draw key={c} d={`M${apexX} ${ay + 1.5} L${xm} ${top}`} stroke={c} width={9} cap="butt" opacity={0.42} at={at + i * 0.16} dur={0.9} />;
+      })}
+      {/* Then the soft fan fills in */}
+      <Step from={{ opacity: 0 }} to={{ opacity: 1 }} at={at + 1.3} dur={0.8}>
+        <Move move="rb-beam">
+          <g opacity="0.28">
+            {BANDS.map((c, i) => {
+              const xR = 470 - i * 20;
+              const xL = xR - 20;
+              const ay = SILL - 36 + i * 3;
+              return <polygon key={c} points={`${apexX} ${ay} ${apexX} ${ay + 3} ${xL} ${top} ${xR} ${top}`} fill={c} />;
+            })}
+          </g>
+        </Move>
+      </Step>
+      {/* The little rainbow on the floor */}
+      <Step from={{ opacity: 0, scaleX: 0.2 }} to={{ opacity: 1, scaleX: 1 }} at={at + 1.1} dur={0.7} ease="backOut" origin="50% 50%">
+        <Move move="rb-glow">
           {BANDS.map((c, i) => {
             const xR = 470 - i * 20;
             const xL = xR - 20;
-            const ay = SILL - 36 + i * 3;
-            return <polygon key={c} points={`${apexX} ${ay} ${apexX} ${ay + 3} ${xL} ${top} ${xR} ${top}`} fill={c} />;
+            return <polygon key={c} points={`${xL} ${top} ${xR} ${top} ${xR + 14} ${top + 20} ${xL + 14} ${top + 20}`} fill={c} opacity="0.9" />;
           })}
-        </g>
-      </Move>
-      {/* The little rainbow on the floor */}
-      <Move move="rb-glow">
-        {BANDS.map((c, i) => {
-          const xR = 470 - i * 20;
-          const xL = xR - 20;
-          return <polygon key={c} points={`${xL} ${top} ${xR} ${top} ${xR + 14} ${top + 20} ${xL + 14} ${top + 20}`} fill={c} opacity="0.9" />;
-        })}
-      </Move>
+        </Move>
+      </Step>
     </g>
   );
 }
@@ -443,50 +494,190 @@ export function LongShadow({ w = 16, len = 70 }: { w?: number; len?: number }) {
   );
 }
 
+// ---------------- Story-step helpers ----------------
+
+/** A last raindrop that falls and is gone. It starts at (x, y). */
+function LastDrop({ x, y, at }: { x: number; y: number; at: number }) {
+  return (
+    <Place x={x} y={y}>
+      <Step from={{ y: 0, opacity: 1 }} to={{ y: 170, opacity: 0 }} at={at} dur={1.1} ease="easeIn">
+        <path d="M0 -10 Q6 0 0 6 Q-6 0 0 -10 Z" fill="#bfe6ff" stroke="#3b8fd0" strokeWidth="1.4" />
+      </Step>
+    </Place>
+  );
+}
+
+/** A dark rain cloud. It drifts away by dx and fades out at `at` seconds. */
+function PartingCloud({ x, y, s = 1, dx, at }: { x: number; y: number; s?: number; dx: number; at: number }) {
+  return (
+    <Place x={x} y={y} s={s}>
+      <Step from={{ x: 0, opacity: 1 }} to={{ x: dx, opacity: 0 }} at={at} dur={2} ease="easeIn">
+        <g fill="#94a3b8">
+          <circle cx="-44" cy="8" r="26" />
+          <circle cx="0" cy="-8" r="36" />
+          <circle cx="44" cy="6" r="28" />
+          <rect x="-70" y="8" width="140" height="26" rx="13" />
+        </g>
+        <ellipse cx="-8" cy="-22" rx="20" ry="7" fill="#fff" opacity="0.3" />
+      </Step>
+    </Place>
+  );
+}
+
+/** A round thought bubble with a "?" or a light bulb inside. Middle on (0, 0). */
+function Bubble({ children }: { children: ReactNode }) {
+  return (
+    <g>
+      <circle cx="-16" cy="34" r="4" fill="#fff" stroke="#94a3b8" strokeWidth="1.5" />
+      <circle cx="-8" cy="24" r="6" fill="#fff" stroke="#94a3b8" strokeWidth="1.5" />
+      <circle r="22" fill="#fff" stroke="#94a3b8" strokeWidth="2" />
+      {children}
+    </g>
+  );
+}
+
+const Question = () => (
+  <text y="10" textAnchor="middle" fontSize="30" fontWeight="900" fill="#7c3aed" fontFamily="system-ui, sans-serif">
+    ?
+  </text>
+);
+
+/** A light bulb: "I have an idea!" */
+function Bulb() {
+  return (
+    <g>
+      <Move move="rb-shine">
+        <g stroke="#f59e0b" strokeWidth="2.5" strokeLinecap="round">
+          {[-60, -30, 0, 30, 60].map((a) => (
+            <path key={a} d="M0 -20 V-26" transform={`rotate(${a} 0 -2)`} />
+          ))}
+        </g>
+      </Move>
+      <circle cy="-4" r="11" fill="#fde047" stroke="#ca8a04" strokeWidth="2" />
+      <ellipse cx="-4" cy="-8" rx="3" ry="4" fill="#fff" opacity="0.7" />
+      <rect x="-6" y="6" width="12" height="8" rx="2" fill="#94a3b8" stroke="#64748b" strokeWidth="1.5" />
+    </g>
+  );
+}
+
 // ---------------- The scenes ----------------
 
 /** 1. After the rain, Riya sees a big rainbow over the houses. */
 function SeesRainbow() {
   return (
-    <Art label="After the rain the sun is out behind Riya. Her shadow points to a big rainbow over the houses. Riya, a girl with two pigtails and a pink dress, points up at it. Drops drip from a wet tree.">
-      <AfterRain cx={540} r={210} w={11} />
+    <Art label="The last raindrops fall and the grey clouds move away. The sun is out behind Riya. Her shadow points to a big rainbow that shows up band by band over the houses, red on the outside. Riya, a girl with two pigtails and a pink dress, points up at it and wonders how it got there.">
+      <AfterRain
+        cx={540}
+        r={210}
+        w={11}
+        draw={1.9}
+        sky={
+          <g>
+            <PartingCloud x={420} y={70} s={1.1} dx={-260} at={0.7} />
+            <PartingCloud x={640} y={86} s={1.2} dx={240} at={0.9} />
+            <PartingCloud x={530} y={40} s={0.9} dx={60} at={1.1} />
+          </g>
+        }
+      />
       <WetTree x={92} y={306} s={1.05} />
       <Puddle x={420} y={360} w={56} />
       <Puddle x={650} y={378} w={44} />
+      {/* The last drops of rain fall, then the rain stops */}
+      {[
+        [320, 70, 0],
+        [400, 110, 0.15],
+        [470, 60, 0.3],
+        [540, 120, 0.1],
+        [600, 70, 0.4],
+        [680, 120, 0.25],
+        [740, 80, 0.5],
+        [360, 150, 0.55],
+        [640, 160, 0.65],
+      ].map(([x, y, t]) => (
+        <LastDrop key={`${x}${y}`} x={x} y={y} at={t} />
+      ))}
       <Place x={230} y={352} s={1.3}>
         <LongShadow w={14} len={46} />
-        <Riya right="up" />
+        <Move move="rb-bob">
+          <Riya right="up" raise={3.3} />
+        </Move>
       </Place>
-      <Drop x={360} y={150} s={1.1} delay={-0.4} />
-      <Drop x={700} y={150} s={0.9} delay={-1.3} />
-      <Drop x={470} y={220} s={0.8} delay={-2} />
+      {/* "Where do rainbows come from?" */}
+      <Place x={274} y={156}>
+        <Appear at={4.2} dur={0.6}>
+          <Move move="rb-float">
+            <Bubble>
+              <Question />
+            </Bubble>
+          </Move>
+        </Appear>
+      </Place>
+      <Appear at={3.6}>
+        <Drop x={360} y={150} s={1.1} delay={-0.4} />
+        <Drop x={700} y={150} s={0.9} delay={-1.3} />
+        <Drop x={470} y={220} s={0.8} delay={-2} />
+      </Appear>
     </Art>
   );
 }
 
 /** 2. Papa fills a glass with water and puts it on the sunny window. */
 function FillsGlass() {
-  const jugX = 214;
-  const jugY = 176;
   return (
-    <Art label="Inside the house. Papa pours water from a jug into a clear glass on the sunny window sill. Riya watches. A beam of sunlight comes in through the window.">
+    <Art label="Inside the house. Papa tips a steel jug and pours water into a clear glass on the sunny window sill. The water in the glass goes up and up. Then the sunbeam shines brighter on the glass. Riya watches.">
       <Room />
-      <SunBeam />
+      {/* The sunbeam gets brighter once the glass is full */}
+      <Step from={{ opacity: 0.45 }} to={{ opacity: 1 }} at={3.6} dur={1.2}>
+        <SunBeam />
+      </Step>
+      {/* A soft glow on the glass in the sun */}
+      <Place x={GLASS_X} y={SILL - 26}>
+        <Appear at={4} dur={0.8}>
+          <Move move="rb-glow">
+            <ellipse rx="34" ry="34" fill="#fff7c2" opacity="0.6" />
+          </Move>
+        </Appear>
+      </Place>
       <g transform={`translate(${GLASS_X} ${SILL})`}>
-        <WaterGlass />
+        <WaterGlass fill={1.2} />
+        {/* Little bubbles go up in the new water */}
+        <Appear at={3.2}>
+          {[
+            [-7, -8, 0],
+            [5, -14, -0.8],
+            [0, -4, -1.6],
+          ].map(([x, y, d]) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <Move move="rb-bubble" delay={d}>
+                <circle r="2" fill="none" stroke="#fff" strokeWidth="1.2" />
+              </Move>
+            </g>
+          ))}
+        </Appear>
       </g>
-      {/* The water pours from the spout into the glass */}
-      <path d={`M179 169 Q172 180 172 ${SILL - 38}`} stroke="#7cc8f2" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <g transform={`translate(${jugX} ${jugY}) rotate(-40)`}>
-        <Jug />
-      </g>
+      {/* The water pours from the spout into the glass, then stops */}
+      <Step from={{ opacity: 1 }} to={{ opacity: 0 }} at={3.2} dur={0.3}>
+        <Draw d={`M179 169 Q172 180 172 ${SILL - 38}`} stroke="#7cc8f2" width={4} at={1} dur={0.35} />
+      </Step>
+      {/* Papa tips the jug, pours, and tips it back */}
+      <Place x={214} y={176}>
+        <Step from={{ rotate: 0 }} to={{ rotate: 26 }} at={3.2} dur={0.6} origin="41% 55%">
+          <Step from={{ rotate: -6 }} to={{ rotate: -40 }} at={0.3} dur={0.7} origin="41% 55%">
+            <Jug />
+          </Step>
+        </Step>
+      </Place>
       <Place x={300} y={330}>
         <ellipse cx="0" cy="2" rx="40" ry="7" fill="#7a4a22" opacity="0.2" />
-        <Papa left="reach" />
+        <Move move="a-breathe">
+          <Papa left="reach" />
+        </Move>
       </Place>
       <Place x={450} y={352} s={1.1}>
         <ellipse cx="0" cy="2" rx="30" ry="6" fill="#7a4a22" opacity="0.2" />
-        <Riya />
+        <Move move="rb-bob">
+          <Riya />
+        </Move>
       </Place>
     </Art>
   );
@@ -495,22 +686,51 @@ function FillsGlass() {
 /** 3. The sunbeam goes through the glass and makes a little rainbow on the floor. */
 function FloorRainbow() {
   return (
-    <Art label="White sunlight shines into the glass of water. On the other side the light spreads out into red, orange, yellow, green, blue, indigo and violet. A small rainbow lands on the floor. Riya kneels and points at it. Papa stands nearby.">
+    <Art label="White sunlight comes in at the window and goes into the glass of water. On the other side the light spreads out into red, orange, yellow, green, blue, indigo and violet. A small rainbow lands on the floor. Riya jumps for joy. Papa stands nearby.">
       <Room />
-      <SunBeam toGlass />
-      <Spectrum />
+      {/* White light travels in through the window to the glass */}
+      <Draw d={`M88 74 L${GLASS_X - 8} ${SILL - 30}`} stroke="#fffbe6" width={16} opacity={0.85} at={0.3} dur={1} />
+      <Step from={{ opacity: 0 }} to={{ opacity: 1 }} at={1} dur={0.8}>
+        <SunBeam toGlass />
+      </Step>
+      {/* It bends in the water and spreads into seven colours */}
+      <Spectrum at={1.6} />
       <g transform={`translate(${GLASS_X} ${SILL})`}>
         <WaterGlass />
       </g>
       <Place x={680} y={342}>
         <ellipse cx="0" cy="2" rx="40" ry="7" fill="#7a4a22" opacity="0.2" />
-        <Papa />
+        <Move move="a-breathe">
+          <Papa />
+        </Move>
       </Place>
-      <Place x={548} y={376} s={1.15}>
+      <Place x={560} y={372} s={1.1}>
         <ellipse cx="0" cy="0" rx="30" ry="6" fill="#7a4a22" opacity="0.2" />
-        <Riya left="point" kneel />
+        {/* "We made a rainbow!" Riya jumps for joy */}
+        <Step from={{ y: 0 }} to={{ y: -22 }} at={3.4} dur={0.32} ease="easeOut" loop rest={0.45}>
+          <Riya left="up" right="up" />
+        </Step>
       </Place>
     </Art>
+  );
+}
+
+/** A raindrop that catches one colour of sunlight at `at` seconds. */
+function ColourDrop({ x, y, colour, at, delay }: { x: number; y: number; colour: string; at: number; delay: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Move move="rb-float" delay={delay}>
+        {/* A quick bright flash, then a soft glow of that colour stays */}
+        <Step from={{ opacity: 1 }} to={{ opacity: 0.7 }} at={at + 0.45} dur={0.5}>
+          <Step from={{ opacity: 0, scale: 0.2 }} to={{ opacity: 1, scale: 1 }} at={at} dur={0.35} ease="backOut">
+            <circle r="16" fill={colour} opacity="0.3" />
+            <circle r="11" fill={colour} opacity="0.65" />
+          </Step>
+        </Step>
+        <path d="M0 -9 Q7 2 0 7 Q-7 2 0 -9 Z" fill="#bfe6ff" stroke="#3b8fd0" strokeWidth="1.4" />
+        <circle cx="-2" cy="1" r="1.8" fill="#fff" />
+      </Move>
+    </g>
   );
 }
 
@@ -518,34 +738,50 @@ function FloorRainbow() {
 function TogetherRainbow() {
   const s = 1.2;
   const rx = 420;
+  // Higher drops send red light to our eyes, lower drops send violet. Like the bands.
+  const drops: [number, number][] = [
+    [380, 80],
+    [560, 76],
+    [300, 116],
+    [520, 112],
+    [610, 156],
+    [260, 172],
+    [450, 186],
+    [340, 206],
+    [640, 226],
+    [230, 246],
+  ];
   return (
-    <Art label="Outside again. The sun is behind Riya and Papa, and their shadows point to a big rainbow. Little raindrops shine in the sunlight. They hold hands, and Riya points up at the rainbow.">
-      <AfterRain cx={470} r={250} w={13} />
+    <Art label="Outside again. The sun is behind Riya and Papa, and their shadows point to the sky. Raindrops in the air catch the sunlight, and each one shines with a colour. Then the big rainbow appears. Riya holds Papa's hand and gets an idea: each raindrop is like a tiny glass of water.">
+      <AfterRain cx={470} r={250} w={13} draw={3} />
       <WetTree x={730} y={310} s={0.95} />
       <Puddle x={180} y={372} w={60} />
       <Puddle x={600} y={366} w={50} />
-      {/* Shining raindrops */}
-      {[
-        [300, 120, 0],
-        [380, 80, -0.5],
-        [520, 110, -1.1],
-        [610, 160, -0.3],
-        [450, 190, -1.6],
-        [340, 210, -0.9],
-        [640, 230, -1.3],
-        [260, 180, -2],
-      ].map(([x, y, d]) => (
-        <Drop key={`${x}${y}`} x={x} y={y} s={0.9} move="rb-fall" delay={d} />
+      {/* Each raindrop catches the light, one after another */}
+      {drops.map(([x, y], i) => (
+        <ColourDrop key={`${x}${y}`} x={x} y={y} colour={BANDS[Math.min(6, Math.round(((y - 76) / 170) * 6))]} at={0.4 + i * 0.22} delay={-i * 0.4} />
       ))}
-      <Drop x={560} y={70} s={1} delay={-0.6} />
-      <Drop x={230} y={250} s={1} delay={-1.4} />
       <Place x={rx - 72 * s} y={350} s={s}>
         <LongShadow w={18} len={60} />
-        <Papa right="hold" />
+        <Move move="a-breathe">
+          <Papa right="hold" />
+        </Move>
       </Place>
       <Place x={rx} y={350} s={s}>
         <LongShadow w={13} len={42} />
-        <Riya left="hold" right="up" />
+        <Move move="rb-bob">
+          <Riya left="hold" right="up" />
+        </Move>
+      </Place>
+      {/* "Each raindrop is like a tiny glass of water!" */}
+      <Place x={rx + 34} y={176}>
+        <Appear at={5} dur={0.6}>
+          <Move move="rb-float">
+            <Bubble>
+              <Bulb />
+            </Bubble>
+          </Move>
+        </Appear>
       </Place>
       <g transform="translate(150 230)">
         <Butterfly color="#fbbf24" delay={-1} />

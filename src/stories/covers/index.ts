@@ -12,6 +12,13 @@ import { MiceCover } from "./mice";
 import { PigsCover } from "./pigs";
 import { RaceCover } from "./race";
 import { RainbowCover } from "./rainbow";
+import { SickCover } from "./sick";
+import { GoluCover } from "./golu";
+import { FloatCover } from "./float";
+import { MoonCover } from "./moon";
+import { PapaCover } from "./papa";
+import { LeafCover } from "./leaf";
+import { IceCover } from "./ice";
 
 /**
  * Book covers, by story id. A story without a cover here shows its emoji on a coloured book.
@@ -31,4 +38,11 @@ export const STORY_COVERS: Record<string, ComponentType> = {
   "dog-and-bone": BoneCover,
   "monkey-and-crocodile": CrocCover,
   "riya-rainbow": RainbowCover,
+  "amma-sick": SickCover,
+  "golu-bunty": GoluCover,
+  "sink-float": FloatCover,
+  "meera-moon": MoonCover,
+  "papa-tired": PapaCover,
+  "one-leaf": LeafCover,
+  "aarav-ice": IceCover,
 };
